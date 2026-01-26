@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Score 100/100 in Math - Free ICSE Board Workshop
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;family=Archivo+Black&amp;display=swap" rel="stylesheet"/>
+  <style>
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #FFFFFF;
+            --red: #FF3131;
+            --gray: #4A4A4A;
+            --light-gray: #F5F5F5;
+            --medium-gray: #E5E5E5;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* MOBILE FRIENDLINESS */
+        @media (max-width: 600px) {
+            .hero {
+                padding: 1rem 0.5rem;
+                min-height: unset;
+            }
+            .hero-content {
+                padding: 0;
+            }
+            .label {
+                font-size: 1rem !important;
+                padding: 0.25rem 0.5rem;
+                margin-bottom: 1rem;
+            }
+            h1 {
+                font-size: 2.5rem !important;
+                margin: 30px 0 !important;
+                padding: 0 !important;
+            }
+            .hero-subtitle {
+                font-size: 1rem !important;
+                margin-bottom: 2rem;
+            }
+            .cta, .cta-large, button.cta {
+                font-size: 1rem !important;
+                padding: 1rem 1.5rem !important;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            header {
+                padding: 1rem 0.5rem !important;
+            }
+            header .container {
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+                text-align: center !important;
+                align-items: flex-start !important;
+            }
+            .info-bar {
+                flex-direction: column !important;
+                gap: 0.5rem !important;
+                font-size: 0.8rem !important;
+                padding: 1rem 0.5rem !important;
+            }
+            .section {
+                padding: 2rem 0.5rem !important;
+            }
+            .section-headline {
+                font-size: 1.2rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+            .section-text {
+                font-size: 1rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+            .problem-grid,
+            .comparison-grid,
+            .trainer-grid,
+            .benefits-grid,
+            .offer-grid,
+            .urgency-grid {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+                margin-top: 1.5rem !important;
+            }
+            .problem-image,
+            .trainer-image,
+            .testimonial-image {
+                max-width: 100% !important;
+                height: auto !important;
+            }
+            .benefit-card,
+            .comparison-card,
+            .urgency-card,
+            .offer-item {
+                padding: 1.5rem 1rem !important;
+            }
+            .benefit-number,
+            .urgency-number,
+            .offer-number {
+                font-size: 2rem !important;
+            }
+            .stat-number {
+                font-size: 2rem !important;
+            }
+            .testimonial-image {
+                width: 90px !important;
+                height: 90px !important;
+            }
+            .testimonial-quote {
+                font-size: 1rem !important;
+            }
+            .trainer-content h3 {
+                font-size: 1.25rem !important;
+            }
+            .trainer-content .subtitle {
+                font-size: 1rem !important;
+            }
+            .trainer-bio, .trainer-highlights li {
+                font-size: 1rem !important;
+            }
+            .price-box {
+                padding: 1.5rem 0.5rem !important;
+            }
+            .old-price,
+            .new-price {
+                font-size: 1.5rem !important;
+            }
+            .checklist-item {
+                font-size: 1rem !important;
+                margin-bottom: 1rem !important;
+                padding-left: 1.5rem !important;
+            }
+            .faq-list {
+                margin: 1.5rem auto 0 !important;
+            }
+            .faq-item {
+                padding: 1rem 0 !important;
+            }
+            .faq-question {
+                font-size: 1rem !important;
+            }
+            .faq-answer {
+                font-size: 0.95rem !important;
+            }
+            .workshop-details {
+                padding: 1rem !important;
+                margin: 1.5rem 0 !important;
+            }
+            .video-container,
+            video {
+                max-width: 100% !important;
+                width: 100% !important;
+            }
+            footer.section {
+                padding: 1.5rem 0.5rem !important;
+            }
+            footer .container > div,
+            footer .container > p {
+                font-size: 0.95rem !important;
+            }
+            .final-cta {
+                padding: 0 0.5rem !important;
+            }
+            .modal-content {
+                max-width: 98vw !important;
+                width: 98vw !important;
+                padding: 0 !important;
+            }
+            .modal-body iframe {
+                height: 350px !important;
+            }
+        }
+
+        /* MODAL STYLES */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border: 4px solid var(--black);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            background: var(--black);
+            color: var(--white);
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .close-modal {
+            background: var(--red);
+            color: var(--white);
+            border: none;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 700;
+        }
+
+        .close-modal:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .modal-body iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 8px solid var(--black);
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1000px;
+            text-align: center;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--red);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--red);
+        }
+
+        h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(8rem, 20vw, 18rem);
+            line-height: 0.85;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.25rem, 3vw, 2rem);
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .info-bar {
+            background: var(--black);
+            color: var(--white);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .info-bar span {
+            white-space: nowrap;
+        }
+
+        .cta {
+            display: inline-block;
+            background: var(--black);
+            color: var(--white);
+            padding: 1.5rem 3rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            border: 3px solid var(--black);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .cta:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .cta-large {
+            font-size: 1.25rem;
+            padding: 2rem 4rem;
+        }
+
+        button.cta {
+            border: 3px solid var(--black);
+        }
+
+        /* SHARE BUTTON */
+        .share-btn {
+            display: inline-block;
+            background: #25D366;
+            color: #FFFFFF;
+            padding: 0.75rem 1.25rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            border: 3px solid #128C7E;
+            transition: all 0.3s ease;
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+        .share-btn:hover {
+            background: #FFFFFF;
+            color: #128C7E;
+        }
+
+        /* SECTION STYLES */
+        .section {
+            padding: 8rem 2rem;
+            border-bottom: 1px solid var(--black);
+        }
+
+        .section-dark {
+            background: var(--black);
+            color: var(--white);
+            border-bottom: none;
+        }
+
+        .section-gray {
+            background: var(--light-gray);
+        }
+
+        .section-gray .section-headline {
+            color: var(--black);
+        }
+
+        .section-gray .section-text {
+            color: var(--black);
+        }
+
+        .section-red {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-headline {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            line-height: 1.1;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        .section-text {
+            font-size: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            text-align: center;
+            line-height: 1.8;
+            color: inherit;
+        }
+
+        /* PROBLEM SECTION */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        .problem-list {
+            list-style: none;
+        }
+
+        .problem-list li {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .problem-list li:before {
+            content: "—";
+            position: absolute;
+            left: 0;
+            color: var(--red);
+            font-weight: 700;
+        }
+
+        .problem-image {
+            width: 100%;
+            height: auto;
+            border: 4px solid var(--black);
+        }
+
+        /* BENEFITS GRID */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .benefit-card {
+            border: 3px solid var(--black);
+            padding: 3rem 2rem;
+            background: var(--white);
+        }
+
+        .benefit-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 5rem;
+            color: var(--red);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-card h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .benefit-card p {
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .benefit-card ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .benefit-card ul li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.75rem;
+            position: relative;
+        }
+
+        .benefit-card ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--red);
+        }
+
+        /* TESTIMONIAL */
+        .testimonial {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .testimonial-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 2rem;
+            display: block;
+            border: 4px solid var(--black);
+        }
+
+        .testimonial-quote {
+            font-size: 1.5rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            font-size: 1.125rem;
+            text-transform: uppercase;
+        }
+
+        .testimonial-role {
+            font-size: 0.875rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            color: var(--red);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .trainer-content .subtitle {
+            font-size: 1.25rem;
+            color: var(--red);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .guarantee {
+            font-size: 1rem;
+            margin-top: 2rem;
+            color: var(--gray);
+        }
+
+        .old-price {
+            font-size: 2rem;
+            text-decoration: line-through;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        /* COMPARISON */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .comparison-card {
+            border: 4px solid var(--black);
+            padding: 3rem 2rem;
+            background: var(--white);
+        }
+
+        .comparison-card.negative {
+            background: var(--medium-gray);
+            color: var(--black);
+        }
+
+        .comparison-card.negative h3 {
+            color: var(--black);
+        }
+
+        .comparison-card.negative li {
+            color: var(--black);
+        }
+
+        .comparison-card.positive {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .comparison-card h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .comparison-list {
+            list-style: none;
+        }
+
+        .comparison-list li {
+            font-size: 1.125rem;
+            margin-bottom: 1.25rem;
+            padding-left: 2rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .comparison-card.negative .comparison-list li {
+            color: var(--black);
+        }
+
+        .comparison-list.negative li:before {
+            content: "❌";
+            position: absolute;
+            left: 0;
+        }
+
+        .comparison-list.positive li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--red);
+        }
+
+        .comparison-conclusion {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 3rem;
+            text-transform: uppercase;
+        }
+
+        /* CHECKLIST */
+        .checklist {
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+
+        .checklist-item {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            padding-left: 2.5rem;
+            position: relative;
+        }
+
+        .checklist-item:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--red);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .not-for {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 2px solid var(--black);
+        }
+
+        /* TRAINER */
+        .trainer-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 4rem;
+            align-items: start;
+            margin-top: 4rem;
+        }
+
+        .trainer-image {
+            width: 100%;
+            height: auto;
+            border: 4px solid var(--black);
+        }
+
+        .trainer-content h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .trainer-content .subtitle {
+            font-size: 1.25rem;
+            color: var(--red);
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .trainer-bio {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            color: var(--black);
+        }
+
+        .trainer-highlights {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .trainer-highlights li {
+            padding-left: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            color: var(--black);
+        }
+
+        .trainer-highlights li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--red);
+            font-size: 1.5rem;
+        }
+
+        /* OFFER */
+        .offer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .offer-item {
+            border: 3px solid var(--white);
+            padding: 2rem;
+        }
+
+        .offer-item h4 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .offer-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .price-box {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 3rem;
+            border: 4px solid var(--white);
+        }
+
+        .old-price {
+            font-size: 2rem;
+            text-decoration: line-through;
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .new-price {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 4rem;
+            color: var(--red);
+        }
+
+        .price-note {
+            font-size: 1rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* URGENCY */
+        .urgency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+
+        .urgency-card {
+            border: 4px solid var(--black);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .urgency-number {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 3rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        .urgency-card h3 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.75rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .workshop-details {
+            background: var(--light-gray);
+            padding: 2rem;
+            margin: 3rem 0;
+            border: 3px solid var(--black);
+            color: var(--black);
+        }
+
+        .workshop-details p {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .workshop-details p:last-child {
+            margin-bottom: 0;
+        }
+
+        .guarantee {
+            font-size: 1rem;
+            margin-top: 2rem;
+            color: var(--gray);
+        }
+
+        .section-red .guarantee {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* FAQ */
+        .faq-list {
+            max-width: 900px;
+            margin: 3rem auto 0;
+        }
+
+        .faq-item {
+            border-bottom: 2px solid var(--black);
+            padding: 2rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .faq-answer {
+            font-size: 1.125rem;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .problem-grid,
+            .comparison-grid,
+            .trainer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .trainer-grid {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 5rem;
+            }
+            
+            .section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .section-headline {
+                font-size: 2rem;
+            }
+            
+            .info-bar {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .cta {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .benefits-grid,
+            .offer-grid,
+            .urgency-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            header .container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            header .cta {
+                width: 100%;
+            }
+        }
+  </style>
+ </head>
+ <body class="" data-gr-ext-installed="" data-new-gr-c-s-check-loaded="14.1268.0" spellcheck="false" style="overflow: auto;">
+  <!-- HEADER WITH LOGO -->
+  <header style="background: var(--white); border-bottom: 3px solid var(--black); padding: 1.5rem 2rem; position: sticky; top: 0; z-index: 1000;">
+   <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+    <div style="font-family: 'Archivo Black', sans-serif; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 0.05em;">
+     LEARN CONCEPTS
+    </div>
+    <button class="cta" id="registerBtn" style="padding: 0.75rem 2rem; font-size: 0.875rem;">
+     REGISTER NOW →
+    </button>
+    <!-- Modal for registration form -->
+    <div class="modal" id="registerModal">
+     <div class="modal-content">
+      <div class="modal-header">
+       <h2>
+        Register Now
+       </h2>
+       <button aria-label="Close" class="close-modal" id="closeRegisterModal">
+        ×
+       </button>
+      </div>
+      <div class="modal-body">
+       <iframe data-form-id="6977992089b27" data-form-name="Website form 1" data-height="600" data-layout-iframe-id="inline-6977992089b27" id="inline-6977992089b27" src="https://login.learnconcepts5.com/widget/form/6977992089b27" style="width:100%;height:600px;border:none;border-radius:3px" title="Website form 1">
+       </iframe>
+      </div>
+     </div>
+    </div>
+    <script>
+     document.addEventListener("DOMContentLoaded", function() {
+  var registerBtn = document.getElementById("registerBtn");
+  var registerModal = document.getElementById("registerModal");
+  var closeRegisterModal = document.getElementById("closeRegisterModal");
+
+  if (registerBtn && registerModal && closeRegisterModal) {
+    registerBtn.addEventListener("click", function() {
+      registerModal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    });
+    closeRegisterModal.addEventListener("click", function() {
+      registerModal.classList.remove("active");
+      document.body.style.overflow = "";
+    });
+    // Close modal on outside click
+    registerModal.addEventListener("click", function(e) {
+      if (e.target === registerModal) {
+        registerModal.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    });
+    // ESC key closes modal
+    document.addEventListener("keydown", function(e) {
+      if (e.key === "Escape" && registerModal.classList.contains("active")) {
+        registerModal.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+    });
+  }
+});
+    </script>
+   </div>
+  </header>
+  <!-- HERO SECTION -->
+  <section class="hero">
+   <div class="hero-content">
+    <div class="label" style="font-size: 1.5rem;">
+     🚨 Std 10 ICSE BOARD 2026
+    </div>
+    <h1 style="padding: 200px 60px; margin: 20px 10px; font-size: 12rem;">
+     SCORE
+     <br/>
+     100/100
+     <br/>
+     IN MATH
+    </h1>
+    <p class="hero-subtitle">
+     2-Hour Live Workshop That Changes Everything
+    </p>
+   </div>
+  </section>
+  <!-- INFO BAR -->
+  <div class="info-bar">
+   <span>
+    FeBRUARY 01, 2026
+   </span>
+   <span>
+    •
+   </span>
+   <span>
+    6:30 PM IST
+   </span>
+   <span>
+    •
+   </span>
+   <span>
+    ZOOM
+   </span>
+   <span>
+    •
+   </span>
+   <span>
+    100% FREE
+   </span>
+   <span>
+    •
+   </span>
+   <span id="countdown-timer">
+    Starts in: 5d 20h 8m 11s
+   </span>
+  </div>
+  <!-- PROBLEM SECTION -->
+  <section class="section">
+   <div class="container">
+    <h2 class="section-headline">
+     You're Not Struggling Because You're Bad at Math
+    </h2>
+    <div class="problem-grid">
+     <div>
+      <p class="section-text" style="text-align: left; margin-left: 0;">
+       You're struggling because:
+      </p>
+      <ul class="problem-list">
+       <li>
+        Nobody taught you the shortcuts
+       </li>
+       <li>
+        MCQ questions feel like traps
+       </li>
+       <li>
+        Formulas vanish during exams
+       </li>
+       <li>
+        You're stuck at 85-90, can't break through to 95+
+       </li>
+      </ul>
+     </div>
+     <img alt="Student worried about boards" class="problem-image" src="https://storage.files-vault.com/landing_pages/80439/f71fa4163c54e0a59f0ce396f25e08c3-36879e382c84cbd3f1197dd71131f5f5-worried-for-boards.webp"/>
+    </div>
+    <p class="section-text" style="margin-top: 4rem; font-weight: 700; font-size: 1.5rem;">
+     What if you could fix all of this in just 2 hours?
+    </p>
+   </div>
+  </section>
+  <!-- SOLUTION SECTION -->
+  <section class="section section-gray">
+   <div class="container">
+    <h2 class="section-headline">
+     What You'll Master in 120 Minutes
+    </h2>
+    <div class="benefits-grid">
+     <div class="benefit-card">
+      <div class="benefit-number">
+       01
+      </div>
+      <h3>
+       Speed Techniques
+      </h3>
+      <p>
+       Solve trigonometry problems in 60 seconds instead of 5 minutes
+      </p>
+      <ul>
+       <li>
+        Exact shortcuts used by ICSE toppers
+       </li>
+       <li>
+        Works for Quadratic Equations, Mensuration, Factors
+       </li>
+      </ul>
+     </div>
+     <div class="benefit-card">
+      <div class="benefit-number">
+       02
+      </div>
+      <h3>
+       MCQ Domination
+      </h3>
+      <p>
+       Never lose marks on multiple choice again
+      </p>
+      <ul>
+       <li>
+        Elimination framework that actually works
+       </li>
+       <li>
+        Spot wrong answers in 10 seconds
+       </li>
+      </ul>
+     </div>
+     <div class="benefit-card">
+      <div class="benefit-number">
+       03
+      </div>
+      <h3>
+       Board Exam Strategy
+      </h3>
+      <p>
+       The answer-writing formula that guarantees maximum marks
+      </p>
+      <ul>
+       <li>
+        Time management blueprint
+       </li>
+       <li>
+        Presentation techniques examiners love
+       </li>
+      </ul>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- TESTIMONIAL SECTION -->
+  <section class="section">
+   <div class="container">
+    <h2 class="section-headline">
+     Real Students. Real Results.
+    </h2>
+    <div class="testimonial">
+     <img alt="Rohana Kher" class="testimonial-image" src="https://storage.files-vault.com/landing_pages/80439/a1a378014cf40222e07d6436785040c0-a1a378014cf40222e07d6436785040c0-WhatsApp-Image-2026-01-15-at-6.31.58-PM.webp"/>
+     <p class="testimonial-quote">
+      "Three years ago, I was terrified of math. Board exams felt impossible. I was lost. Dhawal Sir's shortcuts changed everything. Simple explanations. Smart tricks. I stopped fearing math and started scoring."
+     </p>
+     <p class="testimonial-author">
+      — Rohana Kher
+     </p>
+    </div>
+    <div class="stats">
+     <div class="stat">
+      <div class="stat-number">
+       15+
+      </div>
+      <div class="stat-label">
+       Years Teaching
+      </div>
+     </div>
+     <div class="stat">
+      <div class="stat-number">
+       500+
+      </div>
+      <div class="stat-label">
+       Students Helped
+      </div>
+     </div>
+     <div class="stat">
+      <div class="stat-number">
+       95%
+      </div>
+      <div class="stat-label">
+       Average Score Improvement
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- PARENT TESTIMONIALS -->
+  <section class="section">
+   <div class="container">
+    <h2 class="section-headline">
+     What Parents Say
+    </h2>
+    <div class="testimonial">
+     <img alt="Parent testimonial" class="testimonial-image" src="http://static.photos/people/200x200/101"/>
+     <p class="testimonial-quote">
+      "I wanted my daughter to feel confident before boards. In just two hours, she picked up time-saving methods and a clear strategy. Best decision we made this month."
+     </p>
+     <p class="testimonial-author">
+      — A. Mehta, Parent (Pune)
+     </p>
+    </div>
+   </div>
+  </section>
+  <!-- COMPARISON SECTION -->
+  <section class="section section-dark">
+   <div class="container">
+    <h2 class="section-headline">
+     Two Paths. One Choice.
+    </h2>
+    <div class="comparison-grid">
+     <div class="comparison-card negative">
+      <h3>
+       Path 1
+       <br/>
+       Without Workshop
+      </h3>
+      <ul class="comparison-list negative">
+       <li>
+        Continue struggling alone
+       </li>
+       <li>
+        Waste hours on YouTube hoping to find answers
+       </li>
+       <li>
+        Pray your revision covers the right topics
+       </li>
+       <li>
+        Walk into boards unprepared
+       </li>
+       <li>
+        Score 70-85 when you needed 95+
+       </li>
+      </ul>
+     </div>
+     <div class="comparison-card positive">
+      <h3>
+       Path 2
+       <br/>
+       With Workshop
+      </h3>
+      <ul class="comparison-list positive">
+       <li>
+        Learn proven shortcuts in 2 hours
+       </li>
+       <li>
+        Get exact techniques from 15-year expert
+       </li>
+       <li>
+        Master the 3 topics that matter most
+       </li>
+       <li>
+        Walk into boards with confidence
+       </li>
+       <li>
+        Score 95+ and celebrate
+       </li>
+      </ul>
+     </div>
+    </div>
+    <p class="comparison-conclusion">
+     Same board exam. Different preparation. Different result.
+    </p>
+   </div>
+  </section>
+  <!-- WHO THIS IS FOR -->
+  <section class="section">
+   <div class="container">
+    <h2 class="section-headline">
+     This Workshop Is For You If:
+    </h2>
+    <div class="checklist">
+     <div class="checklist-item">
+      You're in ICSE Class 10
+     </div>
+     <div class="checklist-item">
+      Boards are less than 30 days away
+     </div>
+     <div class="checklist-item">
+      You're scoring 70-90 but want 95+
+     </div>
+     <div class="checklist-item">
+      Trigonometry/Quadratics/Mensuration confuse you
+     </div>
+     <div class="checklist-item">
+      MCQ questions make you lose marks
+     </div>
+     <div class="checklist-item">
+      You want shortcuts, not more theory
+     </div>
+    </div>
+    <div class="not-for">
+     <h3 class="section-text" style="font-weight: 700;">
+      NOT FOR YOU IF:
+     </h3>
+     <div class="checklist">
+      <div class="checklist-item">
+       You've already mastered these topics
+      </div>
+      <div class="checklist-item">
+       You prefer struggling alone
+      </div>
+      <div class="checklist-item">
+       You're not willing to invest 2 hours
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- TRAINER SECTION -->
+  <section class="section section-gray">
+   <div class="container">
+    <h2 class="section-headline">
+     Meet Your Trainer
+    </h2>
+    <div class="trainer-grid">
+     <img alt="Dhawal Dand" class="trainer-image" src="https://storage.files-vault.com/landing_pages/funnels/54797/06f8547d260711713b46a3c184387819-06f8547d260711713b46a3c184387819-WhatsApp-Image-2026-01-16-at-7.58.49-AM.webp"/>
+     <div class="trainer-content">
+      <h3>
+       Dhawal Dand
+      </h3>
+      <div class="subtitle">
+       ICSE Math Expert
+      </div>
+      <p class="trainer-bio">
+       15 years teaching ICSE Math. 500+ students helped. Specialized in Speed Math and Board Exam Strategy.
+      </p>
+      <p class="trainer-bio">
+       Known for turning struggling students into toppers through:
+      </p>
+      <ul class="trainer-highlights">
+       <li>
+        Shortcut techniques that save time
+       </li>
+       <li>
+        Answer-writing formulas that protect marks
+       </li>
+       <li>
+        Confidence-building that eliminates fear
+       </li>
+      </ul>
+      <p class="trainer-bio" style="font-weight: 700; margin-top: 2rem;">
+       Not theory. Not guesswork. Just battle-tested techniques from 15 years in the trenches.
+      </p>
+     </div>
+    </div>
+    <div style="text-align: center; margin-top: 4rem;">
+     <a class="cta" href="#register">
+      LEARN FROM THE BEST →
+     </a>
+    </div>
+   </div>
+  </section>
+  <!-- THE OFFER -->
+  <section class="section section-dark">
+   <div class="container">
+    <h2 class="section-headline">
+     What's Inside This Free Workshop
+    </h2>
+    <div class="offer-grid">
+     <div class="offer-item">
+      <div class="offer-number">
+       1
+      </div>
+      <h4>
+       Live Problem Solving
+      </h4>
+      <p>
+       Watch me solve complex problems in real-time. See the exact shortcuts in action. Follow along and practice with me.
+      </p>
+     </div>
+     <div class="offer-item">
+      <div class="offer-number">
+       2
+      </div>
+      <h4>
+       Formula Sheet
+      </h4>
+      <p>
+       The only formulas you need to memorize. How to derive everything else in 30 seconds. Never forget a formula again.
+      </p>
+     </div>
+     <div class="offer-item">
+      <div class="offer-number">
+       3
+      </div>
+      <h4>
+       MCQ Framework
+      </h4>
+      <p>
+       The 4-step elimination process. How to spot wrong answers instantly. Protect every single mark.
+      </p>
+     </div>
+     <div class="offer-item">
+      <div class="offer-number">
+       4
+      </div>
+      <h4>
+       Board Paper Blueprint
+      </h4>
+      <p>
+       Time allocation strategy. Answer presentation techniques. How examiners actually grade.
+      </p>
+     </div>
+     <div class="offer-item">
+      <div class="offer-number">
+       5
+      </div>
+      <h4>
+       Live Q&amp;A
+      </h4>
+      <p>
+       Ask anything about your specific doubts. Get personalized guidance. Clear confusion on the spot.
+      </p>
+     </div>
+    </div>
+    <div class="price-box">
+     <div class="old-price">
+      ₹2,999
+     </div>
+     <div class="new-price">
+      FREE
+     </div>
+     <div class="price-note">
+      Limited to 100 Students Only
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- URGENCY SECTION -->
+  <section class="section">
+   <div class="container">
+    <h2 class="section-headline">
+     Why You Must Act Now
+    </h2>
+    <div class="urgency-grid">
+     <div class="urgency-card">
+      <div class="urgency-number">
+       01
+      </div>
+      <h3>
+       Limited Seats
+      </h3>
+      <p>
+       Only 100 spots available. First-come, first-served. Last workshop filled in 3 hours.
+      </p>
+     </div>
+     <div class="urgency-card">
+      <div class="urgency-number">
+       02
+      </div>
+      <h3>
+       Boards Are Close
+      </h3>
+      <p>
+       Less than 30 days remaining. This is your last chance to course-correct. No time for trial and error.
+      </p>
+     </div>
+     <div class="urgency-card">
+      <div class="urgency-number">
+       03
+      </div>
+      <h3>
+       One-Time Event
+      </h3>
+      <p>
+       This exact workshop won't repeat before boards. Miss this, miss your chance. No recordings. No replays.
+      </p>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- FOR PARENTS: WHY THIS MATTERS -->
+  <section class="section section-gray">
+   <div class="container">
+    <h2 class="section-headline">
+     For Parents: Why This Matters
+    </h2>
+    <p class="section-text">
+     A focused, 2-hour booster that converts hard topics into marks — without extra stress or last-minute guesswork.
+    </p>
+    <div class="checklist">
+     <div class="checklist-item">
+      Proven shortcuts that save 30–50 minutes in the paper
+     </div>
+     <div class="checklist-item">
+      Structured revision for Trigonometry, Quadratics, and Mensuration
+     </div>
+     <div class="checklist-item">
+      Live on Zoom, safe and moderated with Q&amp;A
+     </div>
+     <div class="checklist-item">
+      100% Free — join from home
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- FINAL CTA -->
+  <section class="section section-red" id="register">
+   <div class="container">
+    <div class="final-cta">
+     <h2 class="section-headline">
+      Your Seat Is Waiting
+     </h2>
+     <p class="section-text">
+      100% Free. Just your name, phone number and email.
+     </p>
+     <div class="workshop-details">
+      <p>
+       📅
+       <strong>
+        Date: February
+       </strong>
+       01, 2026
+      </p>
+      <p>
+       ⏰
+       <strong>
+        Time:
+       </strong>
+       6:30 PM - 8:30 PM IST
+      </p>
+      <p>
+       💻
+       <strong>
+        Platform:
+       </strong>
+       Zoom (link sent after registration)
+      </p>
+      <p>
+       💰
+       <strong>
+        Price:
+       </strong>
+       FREE (Limited spots)
+      </p>
+     </div>
+                 <button class="cta cta-large" id="reserve-spot-btn" style="margin-top: 3rem;">
+                     RESERVE MY FREE SPOT NOW →
+                 </button>
+                 <!-- Modal for embedded form -->
+                 <div id="reserve-modal" style="display:none; position:fixed; z-index:9999; left:0; top:0; width:100vw; height:100vh; background:rgba(0,0,0,0.9); align-items:center; justify-content:center;">
+                     <div style="background:#fff; border-radius:8px; max-width:700px; width:95vw; max-height:90vh; overflow-y:auto; position:relative; box-shadow:0 8px 32px rgba(0,0,0,0.4);">
+                         <button id="close-reserve-modal" style="position:absolute;top:8px;right:8px;background:#FF3131;color:#fff;border:none;width:36px;height:36px;border-radius:50%;font-size:1.5rem;cursor:pointer;z-index:10;">×</button>
+                         <iframe
+                             src="https://login.learnconcepts5.com/widget/form/6977992089b27"
+                             style="width:100%;height:600px;border:none;border-radius:3px"
+                             id="inline-6977992089b27"
+                             data-form-name="Website form 1"
+                             data-layout-iframe-id="inline-6977992089b27"
+                             data-form-id="6977992089b27"
+                             data-height="600"
+                             title="Website form 1">
+                         </iframe>
+                     </div>
+                 </div>
+                 <script>
+                     document.addEventListener('DOMContentLoaded', function() {
+                         var openBtn = document.getElementById('reserve-spot-btn');
+                         var modal = document.getElementById('reserve-modal');
+                         var closeBtn = document.getElementById('close-reserve-modal');
+                         if(openBtn && modal && closeBtn) {
+                             openBtn.addEventListener('click', function() {
+                                 modal.style.display = 'flex';
+                                 document.body.style.overflow = 'hidden';
+                             });
+                             closeBtn.addEventListener('click', function() {
+                                 modal.style.display = 'none';
+                                 document.body.style.overflow = '';
+                             });
+                             // Close modal on background click
+                             modal.addEventListener('click', function(e) {
+                                 if(e.target === modal) {
+                                     modal.style.display = 'none';
+                                     document.body.style.overflow = '';
+                                 }
+                             });
+                             // ESC key closes modal
+                             document.addEventListener('keydown', function(e) {
+                                 if (e.key === 'Escape' && modal.style.display === 'flex') {
+                                     modal.style.display = 'none';
+                                     document.body.style.overflow = '';
+                                 }
+                             });
+                         }
+                     });
+                 </script>
+                 <a aria-label="Share webinar details with your child on WhatsApp" class="share-btn" href="#" id="whatsapp-share" rel="noopener" style="margin-top: 1rem; display: inline-flex; align-items: center; gap: 0.5rem;" target="_blank">
+                        Share with your child on WhatsApp
+                 </a>
+                 <script>
+                     document.addEventListener('DOMContentLoaded', function () {
+                         var wa = document.getElementById('whatsapp-share');
+                         if (wa) {
+                             var msg = `🚨 ICSE Class 10 Maths Stress? This FREE Webinar is for YOU! 🚨\n\nIs your child struggling with:\n❌ Trigonometry formulas confusion\n❌ Quadratics word problems\n❌ Mensuration calculations & silly mistakes\n❌ Lack of exam confidence and speed?\n\n👉 You’re not alone. Most ICSE students lose marks not because they don’t study, but because they don’t know the right approach & shortcuts.\n\n🎓 FREE 2-Hour ICSE Class 10 Maths Power Webinar\n📅 Date: 01 Feb 2026\n⏰ Time: 6:30 PM (IST)\n\nWhat you’ll learn:\n\n✅ Smart shortcuts for Trigonometry, Quadratics & Mensuration\n✅ How to solve faster & avoid common exam mistakes\n✅ Scoring techniques used by top ICSE rankers\n✅ Clear concepts explained in a simple, exam-oriented way\n\n🎯 Perfect for students who want better marks with less stress.\n\n🔗 Register for the Webinar:\n👉 https://learnconcepts.aibunty.com/confirmed\n\n👥 Join the FREE WhatsApp Community\n(Get reminders, notes, bonus tips & doubt support)\n👉 https://chat.whatsapp.com/DzO3byR9c7c74WxOSfbNZQ\n\n⚠️ Seats are limited — don’t miss this chance to boost Maths confidence before exams!\n\n📚 Let’s turn Maths into your scoring subject! 💯`;
+                             wa.addEventListener('click', function(e) {
+                                 e.preventDefault();
+                                 var url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+                                 window.open(url, '_blank');
+                             });
+                         }
+                     });
+                 </script>
+     <p class="guarantee">
+      No spam. Just the workshop link and materials.
+     </p>
+    </div>
+   </div>
+  </section>
+  <!-- FAQ -->
+  <section class="section">
+   <div class="container">
+    <h2 class="section-headline">
+     Questions?
+    </h2>
+    <div class="faq-list">
+     <div class="faq-item">
+      <div class="faq-question">
+       Is this really free?
+      </div>
+      <div class="faq-answer">
+       Yes. 100% free. No hidden costs.
+      </div>
+     </div>
+     <div class="faq-item">
+      <div class="faq-question">
+       Will this be recorded?
+      </div>
+      <div class="faq-answer">
+       No. Live only. This creates urgency and focus.
+      </div>
+     </div>
+     <div class="faq-item">
+      <div class="faq-question">
+       What if I can't attend?
+      </div>
+      <div class="faq-answer">
+       You'll miss out. No replays available.
+      </div>
+     </div>
+     <div class="faq-item">
+      <div class="faq-question">
+       Will this help if I'm already scoring 90?
+      </div>
+      <div class="faq-answer">
+       Yes. We'll show you how to break through to 95-100.
+      </div>
+     </div>
+     <div class="faq-item">
+      <div class="faq-question">
+       What do I need to bring?
+      </div>
+      <div class="faq-answer">
+       Just notebook and pen. Be ready to learn.
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <!-- FOOTER -->
+  <footer class="section section-dark" style="padding: 3rem 2rem; text-align: center; border-top: 3px solid var(--red);">
+   <div class="container">
+    <div style="font-family: 'Archivo Black', sans-serif; font-size: 1.5rem; margin-bottom: 2rem; text-transform: uppercase;">
+     MATH MASTERY WORKSHOP
+    </div>
+    <div style="margin-bottom: 2rem; line-height: 2;">
+     <p style="font-size: 1rem; margin-bottom: 0.5rem;">
+      📧 Email:dcube95@gmail.com
+     </p>
+     <p style="font-size: 1rem; margin-bottom: 0.5rem;">
+      📞 Phone: +91 9420492380
+     </p>
+     <p style="font-size: 1rem;">
+      📍 Address: C7 Pushpanagr society,Aundh Pune, Maharashtra, India
+     </p>
+    </div>
+    <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 2rem; margin-top: 2rem;">
+     <p style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.1em;">
+      © 2026 Math Mastery Workshop. All rights reserved.
+     </p>
+    </div>
+   </div>
+  </footer>
+  <!-- VIDEO BOTTOM CENTER -->
+  <div style="width:100%;display:flex;justify-content:center;align-items:center;background:var(--white);padding-top:2rem;">
+   <video controls="" playsinline="" poster="" preload="metadata" src="https://storage.files-vault.com/uploads/1768490469-0zI5auTqnc.mp4" style="max-width:320px;width:100%;border:4px solid var(--black);border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,0.05);">
+   </video>
+  </div>
+  <!-- REGISTRATION MODAL AND SCRIPT REMOVED: Only new form logic remains. -->
+  <script>
+   // Countdown (IST): Feb 01, 2026 6:30 PM
+   (function () {
+     var el = document.getElementById('countdown-timer');
+     if (!el) return;
+     var target = new Date('2026-02-01T18:30:00+05:30').getTime();
+     function update() {
+       var now = Date.now();
+       var diff = target - now;
+       if (diff <= 0) {
+         el.textContent = 'Live Now';
+         clearInterval(timer);
+         return;
+       }
+       var d = Math.floor(diff / (1000 * 60 * 60 * 24));
+       var h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+       var m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+       var s = Math.floor((diff % (1000 * 60)) / 1000);
+       el.textContent = 'Starts in: ' + d + 'd ' + h + 'h ' + m + 'm ' + s + 's';
+     }
+     update();
+     var timer = setInterval(update, 1000);
+   })();
+
+   // WhatsApp share link (build with current page URL)
+   document.addEventListener('DOMContentLoaded', function () {
+     var wa = document.getElementById('whatsapp-share');
+     if (wa) {
+       var msg = "Hi! There's a FREE 2-hour ICSE Class 10 Math webinar on Feb 01, 2026 (6:30 PM IST). It covers Trigonometry, Quadratics, Mensuration + exam shortcuts. Register here: " + window.location.href;
+       wa.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+     }
+   });
+  </script>
+  <script data-widget-id="ad4f612d-dcd7-482a-93a0-93f1109cf777" defer="" src="https://myappzchat.com/production/master/widget/embed-widget.umd.js">
+  </script>
+  <div id="chat-widget-host-chat-widget-1768523752242-8m0jdvhy2" style="color-scheme: initial; forced-color-adjust: initial; mask: initial; math-depth: initial; position: fixed !important; position-anchor: initial; text-size-adjust: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; accent-color: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-start-end-radius: initial; border-start-start-radius: initial; inset: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; column-rule: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; display: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; float: initial; flood-color: initial; flood-opacity: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; marker: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: none !important; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-position: initial; rx: initial; ry: initial; scale: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-indent: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; width: initial; will-change: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: 2147483647 !important;">
+  </div>
+  <div id="chat-widget-host-chat-widget-1768523934084-778bwybed" style="color-scheme: initial; forced-color-adjust: initial; mask: initial; math-depth: initial; position: fixed !important; position-anchor: initial; text-size-adjust: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; accent-color: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-start-end-radius: initial; border-start-start-radius: initial; inset: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; column-rule: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; display: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; float: initial; flood-color: initial; flood-opacity: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; marker: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: none !important; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-position: initial; rx: initial; ry: initial; scale: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-indent: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; width: initial; will-change: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: 2147483647 !important;">
+  </div>
+  <div id="chat-widget-host-chat-widget-1768566162570-15ch43g5m" style="color-scheme: initial; forced-color-adjust: initial; mask: initial; math-depth: initial; position: fixed !important; position-anchor: initial; text-size-adjust: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; accent-color: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-start-end-radius: initial; border-start-start-radius: initial; inset: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; column-rule: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; display: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; float: initial; flood-color: initial; flood-opacity: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; marker: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: none !important; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-position: initial; rx: initial; ry: initial; scale: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-indent: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; width: initial; will-change: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: 2147483647 !important;">
+  </div>
+  <div id="chat-widget-host-chat-widget-1768566332906-xp6q025hb" style="color-scheme: initial; forced-color-adjust: initial; mask: initial; math-depth: initial; position: fixed !important; position-anchor: initial; text-size-adjust: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; accent-color: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-start-end-radius: initial; border-start-start-radius: initial; inset: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; column-rule: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; display: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; float: initial; flood-color: initial; flood-opacity: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; marker: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: none !important; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-position: initial; rx: initial; ry: initial; scale: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-indent: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; width: initial; will-change: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: 2147483647 !important;">
+  </div>
+  <div id="chat-widget-host-chat-widget-1769436275903-l0n6nguvs" style="color-scheme: initial; forced-color-adjust: initial; mask: initial; math-depth: initial; position: fixed !important; position-anchor: initial; text-size-adjust: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; accent-color: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-start-end-radius: initial; border-start-start-radius: initial; inset: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; caret-shape: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; column-rule: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; display: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; float: initial; flood-color: initial; flood-opacity: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interactivity: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; marker: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: none !important; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-position: initial; rx: initial; ry: initial; scale: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-indent: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; width: initial; will-change: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: 2147483647 !important;">
+  </div>
+  <div id="chat-widget-host-chat-widget-1769446223908-htos0nn5d" style="color-scheme: initial; forced-color-adjust: initial; mask: initial; math-depth: initial; position: fixed !important; position-anchor: initial; text-size-adjust: initial; appearance: initial; color: initial; font: initial; font-palette: initial; font-synthesis: initial; position-area: initial; text-orientation: initial; text-rendering: initial; text-spacing-trim: initial; -webkit-font-smoothing: initial; -webkit-locale: initial; -webkit-text-orientation: initial; -webkit-writing-mode: initial; writing-mode: initial; zoom: initial; accent-color: initial; place-content: initial; place-items: initial; place-self: initial; alignment-baseline: initial; anchor-name: initial; anchor-scope: initial; animation-composition: initial; animation: initial; app-region: initial; aspect-ratio: initial; backdrop-filter: initial; backface-visibility: initial; background: initial; background-blend-mode: initial; baseline-shift: initial; baseline-source: initial; block-size: initial; border-block: initial; border: initial; border-radius: initial; border-collapse: initial; border-end-end-radius: initial; border-end-start-radius: initial; border-inline: initial; border-start-end-radius: initial; border-start-start-radius: initial; inset: initial; box-decoration-break: initial; box-shadow: initial; box-sizing: initial; break-after: initial; break-before: initial; break-inside: initial; buffered-rendering: initial; caption-side: initial; caret-animation: initial; caret-color: initial; caret-shape: initial; clear: initial; clip: initial; clip-path: initial; clip-rule: initial; color-interpolation: initial; color-interpolation-filters: initial; color-rendering: initial; columns: initial; column-fill: initial; gap: initial; column-rule: initial; column-span: initial; contain: initial; contain-intrinsic-block-size: initial; contain-intrinsic-size: initial; contain-intrinsic-inline-size: initial; container: initial; content: initial; content-visibility: initial; corner-shape: initial; corner-block-end-shape: initial; corner-block-start-shape: initial; counter-increment: initial; counter-reset: initial; counter-set: initial; cursor: initial; cx: initial; cy: initial; d: initial; display: initial; dominant-baseline: initial; dynamic-range-limit: initial; empty-cells: initial; field-sizing: initial; fill: initial; fill-opacity: initial; fill-rule: initial; filter: initial; flex: initial; flex-flow: initial; float: initial; flood-color: initial; flood-opacity: initial; grid: initial; grid-area: initial; height: initial; hyphenate-character: initial; hyphenate-limit-chars: initial; hyphens: initial; image-orientation: initial; image-rendering: initial; initial-letter: initial; inline-size: initial; inset-block: initial; inset-inline: initial; interactivity: initial; interest-delay: initial; interpolate-size: initial; isolation: initial; letter-spacing: initial; lighting-color: initial; line-break: initial; list-style: initial; margin-block: initial; margin: initial; margin-inline: initial; marker: initial; mask-type: initial; math-shift: initial; math-style: initial; max-block-size: initial; max-height: initial; max-inline-size: initial; max-width: initial; min-block-size: initial; min-height: initial; min-inline-size: initial; min-width: initial; mix-blend-mode: initial; object-fit: initial; object-position: initial; object-view-box: initial; offset: initial; opacity: initial; order: initial; orphans: initial; outline: initial; outline-offset: initial; overflow-anchor: initial; overflow-block: initial; overflow-clip-margin: initial; overflow-inline: initial; overflow-wrap: initial; overflow: initial; overlay: initial; overscroll-behavior-block: initial; overscroll-behavior-inline: initial; overscroll-behavior: initial; padding-block: initial; padding: initial; padding-inline: initial; page: initial; page-orientation: initial; paint-order: initial; perspective: initial; perspective-origin: initial; pointer-events: none !important; position-try: initial; position-visibility: initial; print-color-adjust: initial; quotes: initial; r: initial; reading-flow: initial; reading-order: initial; resize: initial; rotate: initial; ruby-align: initial; ruby-position: initial; rx: initial; ry: initial; scale: initial; scroll-behavior: initial; scroll-initial-target: initial; scroll-margin-block: initial; scroll-margin: initial; scroll-margin-inline: initial; scroll-marker-group: initial; scroll-padding-block: initial; scroll-padding: initial; scroll-padding-inline: initial; scroll-snap-align: initial; scroll-snap-stop: initial; scroll-snap-type: initial; scroll-target-group: initial; scroll-timeline: initial; scrollbar-color: initial; scrollbar-gutter: initial; scrollbar-width: initial; shape-image-threshold: initial; shape-margin: initial; shape-outside: initial; shape-rendering: initial; size: initial; speak: initial; stop-color: initial; stop-opacity: initial; stroke: initial; stroke-dasharray: initial; stroke-dashoffset: initial; stroke-linecap: initial; stroke-linejoin: initial; stroke-miterlimit: initial; stroke-opacity: initial; stroke-width: initial; tab-size: initial; table-layout: initial; text-align: initial; text-align-last: initial; text-anchor: initial; text-autospace: initial; text-box: initial; text-combine-upright: initial; text-decoration: initial; text-decoration-skip-ink: initial; text-emphasis: initial; text-emphasis-position: initial; text-indent: initial; text-overflow: initial; text-shadow: initial; text-transform: initial; text-underline-offset: initial; text-underline-position: initial; text-wrap: initial; timeline-scope: initial; touch-action: initial; transform: initial; transform-box: initial; transform-origin: initial; transform-style: initial; transition: initial; translate: initial; user-select: initial; vector-effect: initial; vertical-align: initial; view-timeline: initial; view-transition-class: initial; view-transition-group: initial; view-transition-name: initial; visibility: initial; border-spacing: initial; -webkit-box-align: initial; -webkit-box-decoration-break: initial; -webkit-box-direction: initial; -webkit-box-flex: initial; -webkit-box-ordinal-group: initial; -webkit-box-orient: initial; -webkit-box-pack: initial; -webkit-box-reflect: initial; -webkit-line-break: initial; -webkit-line-clamp: initial; -webkit-mask-box-image: initial; -webkit-rtl-ordering: initial; -webkit-ruby-position: initial; -webkit-tap-highlight-color: initial; -webkit-text-combine: initial; -webkit-text-decorations-in-effect: initial; -webkit-text-fill-color: initial; -webkit-text-security: initial; -webkit-text-stroke: initial; -webkit-user-drag: initial; white-space-collapse: initial; widows: initial; width: initial; will-change: initial; word-break: initial; word-spacing: initial; x: initial; y: initial; z-index: 2147483647 !important;">
+  </div>
+ </body>
+</html>
