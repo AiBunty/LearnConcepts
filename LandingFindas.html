@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINDAS - Finance Learning & Community Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0e27;
+            --bg-secondary: #111829;
+            --bg-tertiary: #1a1f3a;
+            --accent-green: #10b981;
+            --accent-indigo: #6366f1;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-tertiary: #94a3b8;
+            --border-color: #2d3748;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-indigo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .navbar-cta {
+            background-color: var(--accent-green);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .navbar-cta:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--bg-secondary);
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            position: relative;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .modal-body iframe {
+            width: 100% !important;
+            height: 600px !important;
+            border: none !important;
+            border-radius: 0 0 12px 12px !important;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--text-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: var(--bg-primary);
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #059669;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--accent-green);
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--accent-green);
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(16, 185, 129, 0.1);
+            transform: translateY(-3px);
+        }
+
+        /* ===== SECTION CONTAINER ===== */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 2rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* ===== WHAT IS FINDAS ===== */
+        .what-is-findas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--accent-green);
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== FEATURED COMMUNITY ===== */
+        .featured-community {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(99, 102, 241, 0.05) 100%);
+            border: 1px solid var(--accent-green);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-community::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .featured-community-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--accent-green);
+        }
+
+        .featured-community h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .featured-community .value-prop {
+            font-size: 1.25rem;
+            color: var(--accent-green);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .featured-community .description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        .featured-community .tagline {
+            color: var(--text-tertiary);
+            font-style: italic;
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .benefit-icon {
+            color: var(--accent-green);
+            font-weight: 700;
+            min-width: 20px;
+        }
+
+        .benefit-item p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .who-is-this-for {
+            background-color: rgba(99, 102, 241, 0.1);
+            border: 1px solid var(--accent-indigo);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .who-is-this-for h4 {
+            color: var(--accent-indigo);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .who-is-this-for ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .who-is-this-for li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .who-is-this-for li::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: 700;
+            min-width: 20px;
+        }
+
+        /* ===== PRICING SECTION ===== */
+        .pricing-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-header h3 {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .pricing-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-plan {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pricing-plan.highlighted {
+            border-color: var(--accent-green);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15);
+        }
+
+        .pricing-plan .plan-badge {
+            display: inline-block;
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--accent-green);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            width: fit-content;
+        }
+
+        .pricing-plan h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .pricing-plan .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent-green);
+        }
+
+        .pricing-plan .billing-period {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-plan .plan-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .pricing-plan .savings {
+            color: var(--accent-green);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .plan-button {
+            background-color: var(--accent-green);
+            color: var(--bg-primary);
+            border: none;
+            padding: 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .plan-button:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        .trust-microcopy {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .trust-item::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+
+        .quality-filter {
+            text-align: center;
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ===== COMMUNITY CARDS ===== */
+        .community-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .community-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .community-card:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(16, 185, 129, 0.1);
+        }
+
+        .community-card .popular-badge {
+            display: inline-block;
+            background-color: rgba(99, 102, 241, 0.2);
+            color: var(--accent-indigo);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            border: 1px solid var(--accent-indigo);
+        }
+
+        .community-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .community-card .benefit {
+            color: var(--accent-green);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .pricing-toggle {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price-option {
+            flex: 1;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .price-option:hover {
+            border-color: var(--accent-green);
+            background-color: rgba(16, 185, 129, 0.05);
+        }
+
+        .price-option .amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 0.25rem;
+        }
+
+        .price-option .period {
+            color: var(--text-tertiary);
+            font-size: 0.85rem;
+        }
+
+        .card-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-features li {
+            color: var(--text-secondary);
+            padding: 0.5rem 0;
+            display: flex;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .card-features li::before {
+            content: '✓';
+            color: var(--accent-green);
+            font-weight: 700;
+            min-width: 16px;
+        }
+
+        .community-card-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .btn-join {
+            background-color: var(--accent-green);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-join:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* ===== COURSES SECTION ===== */
+        .courses-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .course-card:hover {
+            border-color: var(--accent-indigo);
+            transform: translateY(-5px);
+        }
+
+        .course-card h4 {
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .course-card .course-price {
+            color: var(--accent-indigo);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .course-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .btn-course {
+            background-color: transparent;
+            color: var(--accent-indigo);
+            border: 1px solid var(--accent-indigo);
+            padding: 0.7rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .btn-course:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        /* ===== COMMUNITY MODEL ===== */
+        .community-model {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .model-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .flow-step {
+            font-weight: 600;
+            color: var(--accent-green);
+            font-size: 1.1rem;
+        }
+
+        .flow-arrow {
+            color: var(--accent-green);
+            font-size: 1.5rem;
+        }
+
+        .community-model-copy {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .community-model-copy strong {
+            color: var(--text-primary);
+        }
+
+        /* ===== FINAL CTA ===== */
+        .final-cta {
+            text-align: center;
+            padding: 80px 2rem 120px;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            color: var(--text-tertiary);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .featured-community {
+                padding: 2rem;
+            }
+
+            .featured-community h2 {
+                font-size: 1.75rem;
+            }
+
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-plans {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-plan.highlighted {
+                transform: scale(1);
+            }
+
+            .community-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .model-flow {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .final-cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">FINDAS</div>
+            <button class="navbar-cta" onclick="openModal()">Join Free Community</button>
+        </div>
+    </nav>
+
+    <!-- ===== MODAL FOR FREE COMMUNITY ===== -->
+    <div id="communityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Join Free Community</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe
+                    src="https://admin.aibunty.com/widget/form/697b3465ef560"
+                    id="inline-697b3465ef560"
+                    data-form-name="FREE COMMUNITY ACCESS"
+                    data-layout-iframe-id="inline-697b3465ef560"
+                    data-form-id="697b3465ef560"
+                    data-height="600"
+                    title="FREE COMMUNITY ACCESS">
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <h1>Learn Finance. Build Wealth. Grow with Topic-Focused Communities.</h1>
+        <p>FINDAS is a finance-first learning & community platform where members join structured paid communities based on specific financial goals.</p>
+        <div class="cta-buttons">
+            <button class="btn-primary" onclick="openModal()">Join Free Community</button>
+            <button class="btn-secondary" onclick="document.getElementById('paid-communities').scrollIntoView({ behavior: 'smooth' })">Explore Paid Communities</button>
+        </div>
+    </section>
+
+    <!-- ===== WHAT IS FINDAS ===== -->
+    <section class="section">
+        <h2 class="section-title">What is FINDAS?</h2>
+        <div class="what-is-findas">
+            <div class="feature-card">
+                <h3>📚 Topic-Specific Communities</h3>
+                <p>Join structured communities focused on specific financial goals — from income building to wealth management.</p>
+            </div>
+            <div class="feature-card">
+                <h3>💳 Flexible Subscriptions</h3>
+                <p>Choose monthly or yearly access. Cancel anytime (monthly plan). Full control over your membership.</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Complete Dashboard</h3>
+                <p>Courses, discussions, live sessions, and Q&A — all in one place. No jumping between platforms.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED PAID COMMUNITY ===== -->
+    <section class="section">
+        <div class="featured-community">
+            <div class="featured-community-inner">
+                <div class="badge">🔥 Trending Community · Limited Seats</div>
+                
+                <h2>📈 Smart Wealth & Income Community</h2>
+                
+                <div class="value-prop">A private finance community for people serious about building consistent income and long-term wealth.</div>
+                
+                <p class="description">Learn how modern professionals are growing their money using disciplined financial strategies, real discussions, and guided frameworks — inside a focused, members-only environment.</p>
+                
+                <p class="tagline">No noise. No hype. Just clarity, systems, and execution.</p>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <p>Private, topic-focused community access</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <p>Weekly live discussions & expert-led sessions</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <p>Real-world frameworks you can actually apply</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <p>Community Q&A, AMAs & case discussions</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <p>Structured learning paths inside the community</p>
+                    </div>
+                    <div class="benefit-item">
+                        <span class="benefit-icon">✓</span>
+                        <p>Peer accountability & serious learners only</p>
+                    </div>
+                </div>
+                
+                <div class="who-is-this-for">
+                    <h4>Ideal For</h4>
+                    <ul>
+                        <li>Professionals & entrepreneurs</li>
+                        <li>Serious learners (not beginners chasing shortcuts)</li>
+                        <li>People who want clarity, not speculation</li>
+                    </ul>
+                </div>
+                
+                <div class="pricing-header">
+                    <h3>Choose Your Access Plan</h3>
+                </div>
+                
+                <div class="pricing-plans">
+                    <div class="pricing-plan">
+                        <h4>Monthly Plan</h4>
+                        <div class="price">₹5,000</div>
+                        <div class="billing-period">per month</div>
+                        <p class="plan-description">Perfect if you want flexibility and short-term access.</p>
+                        <a href="https://app.paymentz.ai/product/26694/page/33442?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="plan-button">Join Monthly</a>
+                        <div class="trust-microcopy">
+                            <div class="trust-item">Secure payments</div>
+                            <div class="trust-item">Cancel anytime</div>
+                            <div class="trust-item">No hidden charges</div>
+                        </div>
+                    </div>
+                    
+                    <div class="pricing-plan highlighted">
+                        <div class="plan-badge">Best Value</div>
+                        <h4>Yearly Plan</h4>
+                        <div class="price">₹60,000</div>
+                        <div class="billing-period">per year</div>
+                        <div class="savings">Save ₹10,000 compared to monthly (2 months free)</div>
+                        <p class="plan-description">Best for long-term learners committed to consistent growth and maximum value.</p>
+                        <a href="https://app.paymentz.ai/product/26694/page/33443?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="plan-button">Join Yearly & Save More</a>
+                        <div class="trust-microcopy">
+                            <div class="trust-item">Secure payments</div>
+                            <div class="trust-item">Cancel anytime</div>
+                            <div class="trust-item">No hidden charges</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quality-filter">
+                    <p>Pricing is intentionally set to maintain a high-quality, serious community.</p>
+                    <p style="margin-top: 1rem; font-size: 0.85rem;">New members are onboarded in batches to ensure community consistency and quality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MULTIPLE PAID COMMUNITIES ===== -->
+    <section class="section" id="paid-communities">
+        <h2 class="section-title">More Communities to Explore</h2>
+        <div class="community-cards">
+            <div class="community-card">
+                <div class="popular-badge">Most Popular</div>
+                <h3>💰 Passive Income Builders</h3>
+                <p class="benefit">Create multiple revenue streams without active work.</p>
+                <div class="pricing-toggle">
+                    <div class="price-option">
+                        <div class="amount">₹5,000</div>
+                        <div class="period">monthly</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="amount">₹60,000</div>
+                        <div class="period">yearly</div>
+                    </div>
+                </div>
+                <ul class="card-features">
+                    <li>Private discussions</li>
+                    <li>Live sessions</li>
+                    <li>Member-only resources</li>
+                </ul>
+                <div class="community-card-buttons">
+                    <a href="https://app.paymentz.ai/product/26694/page/33442?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join">Join Monthly</a>
+                    <a href="https://app.paymentz.ai/product/26694/page/33443?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join" style="background-color: var(--accent-indigo);">Join & Save Yearly</a>
+                </div>
+            </div>
+
+            <div class="community-card">
+                <h3>📊 Investment Fundamentals</h3>
+                <p class="benefit">Master stock markets, bonds, and portfolio strategies.</p>
+                <div class="pricing-toggle">
+                    <div class="price-option">
+                        <div class="amount">₹5,000</div>
+                        <div class="period">monthly</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="amount">₹60,000</div>
+                        <div class="period">yearly</div>
+                    </div>
+                </div>
+                <ul class="card-features">
+                    <li>Private discussions</li>
+                    <li>Live sessions</li>
+                    <li>Member-only resources</li>
+                </ul>
+                <div class="community-card-buttons">
+                    <a href="https://app.paymentz.ai/product/26694/page/33442?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join">Join Monthly</a>
+                    <a href="https://app.paymentz.ai/product/26694/page/33443?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join" style="background-color: var(--accent-indigo);">Join & Save Yearly</a>
+                </div>
+            </div>
+
+            <div class="community-card">
+                <h3>🏠 Real Estate & Wealth</h3>
+                <p class="benefit">Build long-term wealth through property investments.</p>
+                <div class="pricing-toggle">
+                    <div class="price-option">
+                        <div class="amount">₹5,000</div>
+                        <div class="period">monthly</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="amount">₹60,000</div>
+                        <div class="period">yearly</div>
+                    </div>
+                </div>
+                <ul class="card-features">
+                    <li>Private discussions</li>
+                    <li>Live sessions</li>
+                    <li>Member-only resources</li>
+                </ul>
+                <div class="community-card-buttons">
+                    <a href="https://app.paymentz.ai/product/26694/page/33442?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join">Join Monthly</a>
+                    <a href="https://app.paymentz.ai/product/26694/page/33443?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join" style="background-color: var(--accent-indigo);">Join & Save Yearly</a>
+                </div>
+            </div>
+
+            <div class="community-card">
+                <h3>💳 Credit & Debt Management</h3>
+                <p class="benefit">Optimize credit, eliminate debt, and improve financial health.</p>
+                <div class="pricing-toggle">
+                    <div class="price-option">
+                        <div class="amount">₹5,000</div>
+                        <div class="period">monthly</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="amount">₹60,000</div>
+                        <div class="period">yearly</div>
+                    </div>
+                </div>
+                <ul class="card-features">
+                    <li>Private discussions</li>
+                    <li>Live sessions</li>
+                    <li>Member-only resources</li>
+                </ul>
+                <div class="community-card-buttons">
+                    <a href="https://app.paymentz.ai/product/26694/page/33442?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join">Join Monthly</a>
+                    <a href="https://app.paymentz.ai/product/26694/page/33443?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join" style="background-color: var(--accent-indigo);">Join & Save Yearly</a>
+                </div>
+            </div>
+
+            <div class="community-card">
+                <h3>🚀 Entrepreneurship & Growth</h3>
+                <p class="benefit">Scale your business with proven frameworks and peer support.</p>
+                <div class="pricing-toggle">
+                    <div class="price-option">
+                        <div class="amount">₹5,000</div>
+                        <div class="period">monthly</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="amount">₹60,000</div>
+                        <div class="period">yearly</div>
+                    </div>
+                </div>
+                <ul class="card-features">
+                    <li>Private discussions</li>
+                    <li>Live sessions</li>
+                    <li>Member-only resources</li>
+                </ul>
+                <div class="community-card-buttons">
+                    <a href="https://app.paymentz.ai/product/26694/page/33442?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join">Join Monthly</a>
+                    <a href="https://app.paymentz.ai/product/26694/page/33443?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join" style="background-color: var(--accent-indigo);">Join & Save Yearly</a>
+                </div>
+            </div>
+
+            <div class="community-card">
+                <h3>📱 Tax Planning & Optimization</h3>
+                <p class="benefit">Legally reduce taxes and optimize your financial strategy.</p>
+                <div class="pricing-toggle">
+                    <div class="price-option">
+                        <div class="amount">₹5,000</div>
+                        <div class="period">monthly</div>
+                    </div>
+                    <div class="price-option">
+                        <div class="amount">₹60,000</div>
+                        <div class="period">yearly</div>
+                    </div>
+                </div>
+                <ul class="card-features">
+                    <li>Private discussions</li>
+                    <li>Live sessions</li>
+                    <li>Member-only resources</li>
+                </ul>
+                <div class="community-card-buttons">
+                    <a href="https://app.paymentz.ai/product/26694/page/33442?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join">Join Monthly</a>
+                    <a href="https://app.paymentz.ai/product/26694/page/33443?new_2=true&minimal=true&staffId=0&ac=1" target="_self" class="btn-join" style="background-color: var(--accent-indigo);">Join & Save Yearly</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COURSES SECTION ===== -->
+    <section class="section">
+        <h2 class="section-title">Learn Specific Finance Skills</h2>
+        <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Build deep expertise with focused courses. Paid community members get early access & exclusive bonuses.
+        </p>
+        <div class="courses-container">
+            <div class="course-card">
+                <h4>Advanced Portfolio Strategy</h4>
+                <div class="course-price">₹5,000</div>
+                <p>Master portfolio optimization, asset allocation, and risk management.</p>
+                <button class="btn-course">Learn More</button>
+            </div>
+
+            <div class="course-card">
+                <h4>The Psychology of Money</h4>
+                <div class="course-price">₹5,000</div>
+                <p>Understand behavioral finance and build better financial habits.</p>
+                <button class="btn-course">Learn More</button>
+            </div>
+
+            <div class="course-card">
+                <h4>Crypto & Digital Assets</h4>
+                <div class="course-price">₹5,000</div>
+                <p>Explore blockchain, cryptocurrencies, and Web3 investment basics.</p>
+                <button class="btn-course">Learn More</button>
+            </div>
+
+            <div class="course-card">
+                <h4>Retirement Planning 101</h4>
+                <div class="course-price">₹5,000</div>
+                <p>Build a comprehensive retirement strategy for financial freedom.</p>
+                <button class="btn-course">Learn More</button>
+            </div>
+
+            <div class="course-card">
+                <h4>Income Stream Masterclass</h4>
+                <div class="course-price">₹5,000</div>
+                <p>Create multiple income sources and achieve financial independence.</p>
+                <button class="btn-course">Learn More</button>
+            </div>
+
+            <div class="course-card">
+                <h4>Business Finance Essentials</h4>
+                <div class="course-price">₹5,000</div>
+                <p>Master business accounting, cash flow, and financial analysis.</p>
+                <button class="btn-course">Learn More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== COMMUNITY-FIRST MODEL ===== -->
+    <section class="section">
+        <div class="community-model">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem;">Your Path to Financial Growth</h2>
+            
+            <div class="model-flow">
+                <div class="flow-step">Join</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">Learn</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">Discuss</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">Apply</div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">Grow</div>
+            </div>
+            
+            <div class="community-model-copy">
+                <p>
+                    <strong>FINDAS is not content consumption.</strong><br>
+                    It's a living financial ecosystem built on discussions, accountability, and long-term thinking.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FINAL CTA ===== -->
+    <section class="final-cta">
+        <h2>Start Free.<br>Upgrade to the Community That Matches Your Goal.</h2>
+        <div class="final-cta-buttons">
+            <button class="btn-primary" onclick="openModal()" style="min-width: 200px;">Join Free Community</button>
+            <button class="btn-secondary" onclick="document.getElementById('paid-communities').scrollIntoView({ behavior: 'smooth' })" style="min-width: 200px;">Explore Paid Communities</button>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2026 FINDAS - Finance Learning & Community Platform. All rights reserved.</p>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">Secure • Trust-First • Community-Driven</p>
+        </div>
+    </footer>
+
+    <!-- ===== MODAL FUNCTIONALITY ===== -->
+    <script>
+        function openModal() {
+            document.getElementById('communityModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('communityModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside of it
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('communityModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+
+    <!-- ===== GLOBAL CHATBOT ===== -->
+    <script src="https://myappzchat.com/production/master/widget/embed-widget.umd.js"
+     data-widget-id="ad4f612d-dcd7-482a-93a0-93f1109cf777"
+     defer></script>
+</body>
+</html>
